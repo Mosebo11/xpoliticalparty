@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X Political Party</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1a5276;
+            --secondary-color: #2e86c1;
+            --accent-color: #f39c12;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+        }
+        
+        .navbar {
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand, .nav-link {
+            color: white !important;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1506765515384-028b60a970df?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .section-padding {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--accent-color);
+            margin: 15px auto;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+        
+        .member-card {
+            text-align: center;
+        }
+        
+        .member-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            border: 5px solid #f8f9fa;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .media-tabs .nav-link {
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+        
+        .media-tabs .nav-link.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .media-item {
+            margin-bottom: 20px;
+        }
+        
+        .footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 40px 0;
+        }
+        
+        /* Read More/Less functionality */
+        .read-more-content {
+            display: none;
+        }
+        
+        .read-more-toggle {
+            cursor: pointer;
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+        
+        /* Gallery Styles */
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .gallery-item img {
+            transition: transform 0.3s ease;
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 10px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+        
+        /* Admin Panel Styles */
+        #admin-section {
+            display: none;
+            background-color: #f8f9fa;
+            min-height: 100vh;
+        }
+        
+        .sidebar {
+            background-color: var(--primary-color);
+            color: white;
+            height: 100vh;
+            position: fixed;
+            padding-top: 20px;
+            width: 250px;
+        }
+        
+        .sidebar a {
+            color: white;
+            padding: 15px 20px;
+            display: block;
+            text-decoration: none;
+        }
+        
+        .sidebar a:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .admin-content {
+            margin-left: 250px;
+            padding: 20px;
+        }
+        
+        .dashboard-card {
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .dashboard-card i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        /* Login error message */
+        .login-error {
+            color: #dc3545;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .sidebar {
+                position: relative;
+                height: auto;
+                width: 100%;
+            }
+            
+            .admin-content {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Public Website -->
+    <div id="public-website">
+        <!-- Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+            <div class="container">
+                <a class="navbar-brand" href="#">
+                    <i class="fas fa-landmark me-2"></i>X Political Party
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#home">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#about">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#media">Media</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#gallery">Gallery</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contact">Contact</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#register">Register</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showAdminSection()">Admin Login</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section id="home" class="hero-section">
+            <div class="container">
+                <h1 class="display-4 fw-bold">Building a Better Future Together</h1>
+                <p class="lead">Join X Political Party in our mission to create positive change for our community and nation.</p>
+                <a href="#register" class="btn btn-primary btn-lg mt-3">Become a Member</a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section-padding">
+            <div class="container">
+                <h2 class="section-title">About Our Party</h2>
+                <div class="row">
+                    <div class="col-lg-6">
+                        <h3>Our Vision</h3>
+                        <p>We envision a society where every citizen has equal opportunities to thrive, where justice prevails, and where our nation's resources are managed responsibly for the benefit of all.</p>
+                        <p>Our party was founded on the principles of integrity, transparency, and service to the people. We believe in putting the needs of our citizens first and working collaboratively to address the challenges facing our nation.</p>
+                        <div class="read-more-content">
+                            <p>Our vision extends beyond just political success. We aim to create sustainable development programs that will benefit future generations, ensuring that our progress today doesn't come at the expense of tomorrow.</p>
+                            <p>We're committed to building bridges between communities, fostering dialogue, and creating an inclusive society where every voice is heard and valued.</p>
+                        </div>
+                        <span class="read-more-toggle">Read More <i class="fas fa-arrow-down"></i></span>
+                    </div>
+                    <div class="col-lg-6">
+                        <h3>Our Mission</h3>
+                        <p>Our mission is to serve the people with dedication, to implement policies that promote economic growth and social welfare, and to uphold the democratic values that form the foundation of our nation.</p>
+                        <p>We are committed to ethical leadership, accountable governance, and inclusive development that leaves no one behind.</p>
+                        <div class="read-more-content">
+                            <p>Our mission includes specific goals such as improving educational standards, healthcare accessibility, and creating job opportunities for our youth. We believe that through targeted policies and community engagement, we can achieve these objectives.</p>
+                            <p>We also prioritize environmental conservation and sustainable development, recognizing that a healthy environment is essential for our nation's long-term prosperity.</p>
+                        </div>
+                        <span class="read-more-toggle">Read More <i class="fas fa-arrow-down"></i></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Media Section -->
+        <section id="media" class="section-padding bg-light">
+            <div class="container">
+                <h2 class="section-title">Media Center</h2>
+                
+                <ul class="nav nav-tabs media-tabs" id="mediaTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="committee-tab" data-bs-toggle="tab" data-bs-target="#committee">Committee</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="images-tab" data-bs-toggle="tab" data-bs-target="#images">Images</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="videos-tab" data-bs-toggle="tab" data-bs-target="#videos">Videos</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="files-tab" data-bs-toggle="tab" data-bs-target="#files">Files</button>
+                    </li>
+                </ul>
+                
+                <div class="tab-content mt-4" id="mediaTabContent">
+                    <!-- Committee Members Tab -->
+                    <div class="tab-pane fade show active" id="committee">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="card member-card">
+                                    <img src="https://randomuser.me/api/portraits/men/32.jpg" class="member-img" alt="Committee Member">
+                                    <div class="card-body">
+                                        <h5 class="card-title">John Smith</h5>
+                                        <p class="card-text">Party Chairman</p>
+                                        <p class="card-text">Experienced leader with 20 years in public service.</p>
+                                        <div class="read-more-content">
+                                            <p>John has been instrumental in developing our economic policies and has served as a member of parliament for three terms. His dedication to public service is unmatched.</p>
+                                            <p>He holds a degree in Economics and has authored several books on public policy and governance.</p>
+                                        </div>
+                                        <span class="read-more-toggle">Read More <i class="fas fa-arrow-down"></i></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card member-card">
+                                    <img src="https://randomuser.me/api/portraits/women/44.jpg" class="member-img" alt="Committee Member">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Sarah Johnson</h5>
+                                        <p class="card-text">Vice Chairperson</p>
+                                        <p class="card-text">Advocate for education and youth development.</p>
+                                        <div class="read-more-content">
+                                            <p>Sarah has spent her career working to improve educational opportunities for underprivileged communities. She founded the Education for All initiative in 2015.</p>
+                                            <p>She holds a PhD in Education Policy and has received numerous awards for her contributions to educational reform.</p>
+                                        </div>
+                                        <span class="read-more-toggle">Read More <i class="fas fa-arrow-down"></i></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card member-card">
+                                    <img src="https://randomuser.me/api/portraits/men/62.jpg" class="member-img" alt="Committee Member">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Robert Davis</h5>
+                                        <p class="card-text">General Secretary</p>
+                                        <p class="card-text">Expert in policy development and implementation.</p>
+                                        <div class="read-more-content">
+                                            <p>Robert has extensive experience in government administration, having served as a senior policy advisor for over a decade before joining our party.</p>
+                                            <p>He is known for his innovative approaches to complex policy challenges and his ability to build consensus across political divides.</p>
+                                        </div>
+                                        <span class="read-more-toggle">Read More <i class="fas fa-arrow-down"></i></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Images Tab -->
+                    <div class="tab-pane fade" id="images">
+                        <div class="row">
+                            <div class="col-md-4 media-item">
+                                <div class="card">
+                                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Event Image">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Community Outreach</h5>
+                                        <p class="card-text">Our team engaging with local communities to understand their needs.</p>
+                                        <div class="read-more-content">
+                                            <p>This event took place in the rural areas of our district, where we listened to community concerns about infrastructure development and access to healthcare services.</p>
+                                            <p>Over 200 community members participated, sharing their insights and suggestions for improvement.</p>
+                                        </div>
+                                        <span class="read-more-toggle">Read More <i class="fas fa-arrow-down"></i></span>
+                                        <a href="#" class="btn btn-sm btn-outline-primary mt-2">Download <i class="fas fa-download ms-1"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 media-item">
+                                <div class="card">
+                                    <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Event Image">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Policy Forum</h5>
+                                        <p class="card-text">Discussion on new economic policies with industry experts.</p>
+                                        <div class="read-more-content">
+                                            <p>The policy forum brought together economists, business leaders, and community representatives to discuss strategies for economic recovery post-pandemic.</p>
+                                            <p>Key topics included job creation, support for small businesses, and investment in emerging industries.</p>
+                                        </div>
+                                        <span class="read-more-toggle">Read More <i class="fas fa-arrow-down"></i></span>
+                                        <a href="#" class="btn btn-sm btn-outline-primary mt-2">Download <i class="fas fa-download ms-1"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 media-item">
+                                <div class="card">
+                                    <img src="https://images.unsplash.com/photo-1586348943529-beaae6c28db9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Event Image">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Youth Wing Conference</h5>
+                                        <p class="card-text">Annual conference of our party's youth wing.</p>
+                                        <div class="read-more-content">
+                                            <p>The Youth Wing Conference focused on engaging young people in political processes and developing the next generation of leaders.</p>
+                                            <p>Workshops covered topics including public speaking, policy development, and community organizing.</p>
+                                        </div>
+                                        <span class="read-more-toggle">Read More <i class="fas fa-arrow-down"></i></span>
+                                        <a href="#" class="btn btn-sm btn-outline-primary mt-2">Download <i class="fas fa-download ms-1"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Videos Tab -->
+                    <div class="tab-pane fade" id="videos">
+                        <div class="row">
+                            <div class="col-md-6 media-item">
+                                <div class="card">
+                                    <div class="ratio ratio-16x9">
+                                        <iframe src="https://www.youtube.com/embed/ScMzIvxBSi4" allowfullscreen></iframe>
+                                    </div>
+                                    <div class="card-body">
+                                        <h5 class="card-title">Party Manifesto Launch</h5>
+                                        <p class="card-text">Full recording of our 2023 manifesto launch event.</p>
+                                        <div class="read-more-content">
+                                            <p>The manifesto launch was attended by over 1,000 supporters and covered our comprehensive plan for national development over the next five years.</p>
+                                            <p>Key policy areas included economic reform, healthcare improvement, education enhancement, and environmental protection.</p>
+                                        </div>
+                                        <span class="read-more-toggle">Read More <i class="fas fa-arrow-down"></i></span>
+                                        <a href="#" class="btn btn-sm btn-outline-primary mt-2">Download <i class="fas fa-download ms-1"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 media-item">
+                                <div class="card">
+                                    <div class="ratio ratio-16x9">
+                                        <iframe src="https://www.youtube.com/embed/6JN6BkKtLGY" allowfullscreen></iframe>
+                                    </div>
+                                    <div class="card-body">
+                                        <h5 class="card-title">Economic Policy Speech</h5>
+                                        <p class="card-text">Keynote address by our economic advisor.</p>
+                                        <div class="read-more-content">
+                                            <p>This speech outlines our comprehensive economic recovery plan, focusing on job creation, support for small businesses, and investment in infrastructure.</p>
+                                            <p>The plan also includes measures to address income inequality and promote sustainable economic growth.</p>
+                                        </div>
+                                        <span class="read-more-toggle">Read More <i class="fas fa-arrow-down"></i></span>
+                                        <a href="#" class="btn btn-sm btn-outline-primary mt-2">Download <i class="fas fa-download ms-1"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Files Tab -->
+                    <div class="tab-pane fade" id="files">
+                        <div class="row">
+                            <div class="col-md-6 media-item">
+                                <div class="card">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-file-pdf display-4 text-danger mb-3"></i>
+                                        <h5 class="card-title">Party Manifesto 2023</h5>
+                                        <p class="card-text">Complete policy document outlining our vision for the nation.</p>
+                                        <div class="read-more-content">
+                                            <p>This 50-page document details our comprehensive plan for national development, including specific policy proposals, implementation strategies, and budget allocations.</p>
+                                            <p>It covers all major sectors including economy, education, healthcare, infrastructure, and environmental protection.</p>
+                                        </div>
+                                        <span class="read-more-toggle">Read More <i class="fas fa-arrow-down"></i></span>
+                                        <a href="#" class="btn btn-primary mt-2">Download PDF</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 media-item">
+                                <div class="card">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-file-word display-4 text-primary mb-3"></i>
+                                        <h5 class="card-title">Membership Form</h5>
+                                        <p class="card-text">Application form for those interested in joining our party.</p>
+                                        <div class="read-more-content">
+                                            <p>The membership form includes information about membership benefits, responsibilities, and the application process.</p>
+                                            <p>Members receive regular updates on party activities, opportunities to participate in events, and a voice in party decision-making processes.</p>
+                                        </div>
+                                        <span class="read-more-toggle">Read More <i class="fas fa-arrow-down"></i></span>
+                                        <a href="#" class="btn btn-primary mt-2">Download DOC</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="section-padding">
+            <div class="container">
+                <h2 class="section-title">Gallery</h2>
+                
+                <ul class="nav nav-pills mb-4 justify-content-center" id="galleryTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="gallery-images-tab" data-bs-toggle="pill" data-bs-target="#gallery-images">Images</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="gallery-videos-tab" data-bs-toggle="pill" data-bs-target="#gallery-videos">Videos</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="gallery-files-tab" data-bs-toggle="pill" data-bs-target="#gallery-files">Files</button>
+                    </li>
+                </ul>
+                
+                <div class="tab-content" id="galleryTabContent">
+                    <!-- Images Gallery -->
+                    <div class="tab-pane fade show active" id="gallery-images">
+                        <div class="row">
+                            <div class="col-md-4 mb-4">
+                                <div class="gallery-item">
+                                    <img src="https://images.unsplash.com/photo-1545912452-8aea7e25a3d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Campaign Rally">
+                                    <div class="gallery-caption">
+                                        <h5>Campaign Rally 2023</h5>
+                                        <p>Our party leader addressing supporters at the national campaign launch</p>
+                                        <div class="read-more-content">
+                                            <p>This rally marked the beginning of our national campaign tour, with over 5,000 supporters in attendance. The event featured speeches from party leaders and performances by local artists.</p>
+                                        </div>
+                                        <span class="read-more-toggle">View More <i class="fas fa-arrow-down"></i></span>
+                                        <a href="#" class="btn btn-sm btn-light mt-2">Download <i class="fas fa-download"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-4">
+                                <div class="gallery-item">
+                                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Community Meeting">
+                                    <div class="gallery-caption">
+                                        <h5>Community Meeting</h5>
+                                        <p>Discussing local issues with community members</p>
+                                        <div class="read-more-content">
+                                            <p>This community meeting focused on addressing local infrastructure needs and improving access to public services. Residents shared their concerns and suggestions with party representatives.</p>
+                                        </div>
+                                        <span class="read-more-toggle">View More <i class="fas fa-arrow-down"></i></span>
+                                        <a href="#" class="btn btn-sm btn-light mt-2">Download <i class="fas fa-download"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-4">
+                                <div class="gallery-item">
+                                    <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Policy Workshop">
+                                    <div class="gallery-caption">
+                                        <h5>Policy Workshop</h5>
+                                        <p>Developing our education policy framework</p>
+                                        <div class="read-more-content">
+                                            <p>This workshop brought together educators, parents, and policy experts to develop our comprehensive education policy. The resulting framework focuses on improving access to quality education for all children.</p>
+                                        </div>
+                                        <span class="read-more-toggle">View More <i class="fas fa-arrow-down"></i></span>
+                                        <a href="#" class="btn btn-sm btn-light mt-2">Download <i class="fas fa-download"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Videos Gallery -->
+                    <div class="tab-pane fade" id="gallery-videos">
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100">
+                                    <div class="ratio ratio-16x9">
+                                        <iframe src="https://www.youtube.com/embed/ScMzIvxBSi4" allowfullscreen></iframe>
+                                    </div>
+                                    <div class="card-body">
+                                        <h5 class="card-title">Campaign Highlights</h5>
+                                        <p class="card-text">A compilation of highlights from our national campaign tour</p>
+                                        <div class="read-more-content">
+                                            <p>This video showcases the energy and enthusiasm of our supporters across the country. From large rallies to intimate town hall meetings, see how we're connecting with voters nationwide.</p>
+                                        </div>
+                                        <span class="read-more-toggle">View More <i class="fas fa-arrow-down"></i></span>
+                                        <a href="#" class="btn btn-sm btn-primary mt-2">Watch Full Video <i class="fas fa-play"></i></a>
+                                        <a href="#" class="btn btn-sm btn-outline-primary mt-2">Download <i class="fas fa-download"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100">
+                                    <div class="ratio ratio-16x9">
+                                        <iframe src="https://www.youtube.com/embed/6JN6BkKtLGY" allowfullscreen></iframe>
+                                    </div>
+                                    <div class="card-body">
+                                        <h5 class="card-title">Policy Explained</h5>
+                                        <p class="card-text">Detailed explanation of our economic policy proposals</p>
+                                        <div class="read-more-content">
+                                            <p>Our economic advisor breaks down our comprehensive economic plan, explaining how each component will contribute to job creation, economic growth, and financial stability for families.</p>
+                                        </div>
+                                        <span class="read-more-toggle">View More <i class="fas fa-arrow-down"></i></span>
+                                        <a href="#" class="btn btn-sm btn-primary mt-2">Watch Full Video <i class="fas fa-play"></i></a>
+                                        <a href="#" class="btn btn-sm btn-outline-primary mt-2">Download <i class="fas fa-download"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Files Gallery -->
+                    <div class="tab-pane fade" id="gallery-files">
+                        <div class="row">
+                            <div class="col-md-4 mb-4">
+                                <div class="card h-100 text-center">
+                                    <div class="card-body">
+                                        <i class="fas fa-file-pdf display-4 text-danger mb-3"></i>
+                                        <h5 class="card-title">Annual Report 2023</h5>
+                                        <p class="card-text">Comprehensive report of our activities and achievements</p>
+                                        <div class="read-more-content">
+                                            <p>This 40-page report details our party's activities, policy initiatives, and achievements over the past year. It includes financial statements, membership statistics, and impact assessments of our programs.</p>
+                                        </div>
+                                        <span class="read-more-toggle">View More <i class="fas fa-arrow-down"></i></span>
+                                        <a href="#" class="btn btn-primary mt-2">Download PDF</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-4">
+                                <div class="card h-100 text-center">
+                                    <div class="card-body">
+                                        <i class="fas fa-file-word display-4 text-primary mb-3"></i>
+                                        <h5 class="card-title">Policy Brief</h5>
+                                        <p class="card-text">Summary of our healthcare policy proposals</p>
+                                        <div class="read-more-content">
+                                            <p>This policy brief outlines our comprehensive healthcare reform plan, including proposals for improving access, reducing costs, and enhancing the quality of care for all citizens.</p>
+                                        </div>
+                                        <span class="read-more-toggle">View More <i class="fas fa-arrow-down"></i></span>
+                                        <a href="#" class="btn btn-primary mt-2">Download DOC</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-4">
+                                <div class="card h-100 text-center">
+                                    <div class="card-body">
+                                        <i class="fas fa-file-excel display-4 text-success mb-3"></i>
+                                        <h5 class="card-title">Economic Data</h5>
+                                        <p class="card-text">Spreadsheet with economic indicators and projections</p>
+                                        <div class="read-more-content">
+                                            <p>This comprehensive spreadsheet contains economic data, analysis, and projections that inform our policy decisions. It includes indicators on employment, inflation, growth, and sector-specific data.</p>
+                                        </div>
+                                        <span class="read-more-toggle">View More <i class="fas fa-arrow-down"></i></span>
+                                        <a href="#" class="btn btn-primary mt-2">Download XLS</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section-padding">
+            <div class="container">
+                <h2 class="section-title">Contact Us</h2>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Get in Touch</h5>
+                                <form id="contact-form">
+                                    <div class="mb-3">
+                                        <label for="name" class="form-label">Your Name</label>
+                                        <input type="text" class="form-control" id="name" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="email" class="form-label">Email Address</label>
+                                        <input type="email" class="form-control" id="email" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="message" class="form-label">Message</label>
+                                        <textarea class="form-control" id="message" rows="5" required></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Send Message</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Contact Information</h5>
+                                <ul class="list-unstyled">
+                                    <li class="mb-3"><i class="fas fa-map-marker-alt me-2 text-primary"></i> 123 Party Street, Capital City</li>
+                                    <li class="mb-3"><i class="fas fa-phone me-2 text-primary"></i> +266 1234 5678</li>
+                                    <li class="mb-3"><i class="fas fa-envelope me-2 text-primary"></i> info@xpoliticalparty.org</li>
+                                    <li class="mb-3"><i class="fas fa-clock me-2 text-primary"></i> Monday-Friday: 9AM to 5PM</li>
+                                </ul>
+                                <div class="mt-4">
+                                    <h6>Follow Us</h6>
+                                    <div class="d-flex gap-3 mt-2">
+                                        <a href="#" class="text-decoration-none"><i class="fab fa-facebook fa-2x text-primary"></i></a>
+                                        <a href="#" class="text-decoration-none"><i class="fab fa-twitter fa-2x text-info"></i></a>
+                                        <a href="#" class="text-decoration-none"><i class="fab fa-instagram fa-2x text-danger"></i></a>
+                                        <a href="#" class="text-decoration-none"><i class="fab fa-youtube fa-2x text-danger"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Registration Section -->
+        <section id="register" class="section-padding bg-light">
+            <div class="container">
+                <h2 class="section-title">Become a Member</h2>
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <div class="card">
+                            <div class="card-body">
+                                <form id="registration-form">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="first-name" class="form-label">First Name</label>
+                                            <input type="text" class="form-control" id="first-name" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="last-name" class="form-label">Last Name</label>
+                                            <input type="text" class="form-control" id="last-name" required>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="email" class="form-label">Email Address</label>
+                                        <input type="email" class="form-control" id="email" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="phone" class="form-label">Phone Number</label>
+                                        <input type="tel" class="form-control" id="phone" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="address" class="form-label">Address</label>
+                                        <textarea class="form-control" id="address" rows="2" required></textarea>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="occupation" class="form-label">Occupation</label>
+                                        <input type="text" class="form-control" id="occupation" required>
+                                    </div>
+                                    <div class="mb-3 form-check">
+                                        <input type="checkbox" class="form-check-input" id="terms" required>
+                                        <label class="form-check-label" for="terms">I agree to the terms and conditions</label>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Submit Registration</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <h5>X Political Party</h5>
+                        <p>Committed to serving the people and building a better future for our nation.</p>
+                    </div>
+                    <div class="col-md-2 mb-4">
+                        <h5>Quick Links</h5>
+                        <ul class="list-unstyled">
+                            <li><a href="#home" class="text-white text-decoration-none">Home</a></li>
+                            <li><a href="#about" class="text-white text-decoration-none">About</a></li>
+                            <li><a href="#media" class="text-white text-decoration-none">Media</a></li>
+                            <li><a href="#gallery" class="text-white text-decoration-none">Gallery</a></li>
+                            <li><a href="#contact" class="text-white text-decoration-none">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <h5>Contact Info</h5>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-map-marker-alt me-2"></i> 123 Party Street, Capital City</li>
+                            <li><i class="fas fa-phone me-2"></i> +266 1234 5678</li>
+                            <li><i class="fas fa-envelope me-2"></i> info@xpoliticalparty.org</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <h5>Follow Us</h5>
+                        <div class="d-flex gap-3 mt-3">
+                            <a href="#" class="text-white"><i class="fab fa-facebook fa-2x"></i></a>
+                            <a href="#" class="text-white"><i class="fab fa-twitter fa-2x"></i></a>
+                            <a href="#" class="text-white"><i class="fab fa-instagram fa-2x"></i></a>
+                            <a href="#" class="text-white"><i class="fab fa-youtube fa-2x"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <hr class="bg-light">
+                <div class="text-center">
+                    <p>&copy; 2023 X Political Party. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Admin Section -->
+    <div id="admin-section">
+        <!-- Admin Login Form -->
+        <div id="admin-login" class="d-flex justify-content-center align-items-center min-vh-100 bg-light">
+            <div class="card shadow" style="width: 400px;">
+                <div class="card-body p-5">
+                    <h3 class="card-title text-center mb-4">Admin Login</h3>
+                    <div id="login-error" class="login-error text-center mb-3">Invalid username or password. Please try again.</div>
+                    <form id="login-form">
+                        <div class="mb-3">
+                            <label for="admin-username" class="form-label">Username</label>
+                            <input type="text" class="form-control" id="admin-username" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="admin-password" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="admin-password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Login</button>
+                    </form>
+                    <div class="text-center mt-3">
+                        <a href="#" onclick="showPublicWebsite()">Back to Website</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard (Initially Hidden) -->
+        <div id="admin-dashboard" class="d-none">
+            <div class="sidebar">
+                <h4 class="text-center my-4">X Party Admin</h4>
+                <a href="#"><i class="fas fa-tachometer-alt me-2"></i> Dashboard</a>
+                <a href="#"><i class="fas fa-users me-2"></i> Manage Members</a>
+                <a href="#"><i class="fas fa-envelope me-2"></i> Contact Messages</a>
+                <a href="#"><i class="fas fa-images me-2"></i> Media Management</a>
+                <a href="#"><i class="fas fa-file-csv me-2"></i> Export Data</a>
+                <a href="#" onclick="showPublicWebsite()"><i class="fas fa-sign-out-alt me-2"></i> Back to Website</a>
+            </div>
+
+            <div class="admin-content">
+                <h2 class="mb-4">Admin Dashboard</h2>
+                
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="dashboard-card bg-white">
+                            <i class="fas fa-users"></i>
+                            <h3>245</h3>
+                            <p>Total Members</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="dashboard-card bg-white">
+                            <i class="fas fa-envelope"></i>
+                            <h3>42</h3>
+                            <p>New Messages</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="dashboard-card bg-white">
+                            <i class="fas fa-image"></i>
+                            <h3>136</h3>
+                            <p>Media Files</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="dashboard-card bg-white">
+                            <i class="fas fa-download"></i>
+                            <h3>24</h3>
+                            <p>Downloads</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card mt-4">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">Recent Member Registrations</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Phone</th>
+                                        <th>Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>John Doe</td>
+                                        <td>john@example.com</td>
+                                        <td>+266 123 4567</td>
+                                        <td>2023-10-15</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-primary">View</button>
+                                            <button class="btn btn-sm btn-danger">Delete</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Jane Smith</td>
+                                        <td>jane@example.com</td>
+                                        <td>+266 987 6543</td>
+                                        <td>2023-10-14</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-primary">View</button>
+                                            <button class="btn btn-sm btn-danger">Delete</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Robert Johnson</td>
+                                        <td>robert@example.com</td>
+                                        <td>+266 555 1234</td>
+                                        <td>2023-10-13</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-primary">View</button>
+                                            <button class="btn btn-sm btn-danger">Delete</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <div>
+                                <button class="btn btn-outline-primary">
+                                    <i class="fas fa-download me-2"></i>Export CSV
+                                </button>
+                            </div>
+                            <div>
+                                <button class="btn btn-primary">View All Members</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Registration Form -->
+                <div class="card mt-4">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">Register New Admin</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="admin-registration-form">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="admin-first-name" class="form-label">First Name</label>
+                                    <input type="text" class="form-control" id="admin-first-name" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="admin-last-name" class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" id="admin-last-name" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="admin-email" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="admin-email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="admin-username" class="form-label">Username</label>
+                                <input type="text" class="form-control" id="admin-username" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="admin-password" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="admin-password" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="admin-confirm-password" class="form-label">Confirm Password</label>
+                                <input type="password" class="form-control" id="admin-confirm-password" required>
+                            </div>
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="admin-terms" required>
+                                <label class="form-check-label" for="admin-terms">I agree to the terms and conditions</label>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Register Admin</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Admin credentials (in a real application, these would be stored securely in a database)
+        const adminCredentials = [
+            { username: 'admin', password: 'admin12' },
+            { username: 'superadmin', password: 'secure123' }
+        ];
+
+        // Function to show admin section
+        function showAdminSection() {
+            document.getElementById('public-website').style.display = 'none';
+            document.getElementById('admin-section').style.display = 'block';
+            document.getElementById('admin-login').classList.remove('d-none');
+            document.getElementById('admin-dashboard').classList.add('d-none');
+            document.getElementById('login-error').style.display = 'none';
+        }
+        
+        // Function to show public website
+        function showPublicWebsite() {
+            document.getElementById('public-website').style.display = 'block';
+            document.getElementById('admin-section').style.display = 'none';
+        }
+        
+        // Handle admin login form submission
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('admin-username').value;
+            const password = document.getElementById('admin-password').value;
+            
+            // Check if credentials match
+            const isValid = adminCredentials.some(cred => cred.username === username && cred.password === password);
+            
+            if (isValid) {
+                document.getElementById('admin-login').classList.add('d-none');
+                document.getElementById('admin-dashboard').classList.remove('d-none');
+                document.getElementById('login-error').style.display = 'none';
+            } else {
+                document.getElementById('login-error').style.display = 'block';
+            }
+        });
+        
+        // Handle admin registration form submission
+        document.getElementById('admin-registration-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('New admin registered successfully!');
+            this.reset();
+        });
+        
+        // Handle contact form submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message. We will get back to you soon!');
+            this.reset();
+        });
+        
+        // Handle registration form submission
+        document.getElementById('registration-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for registering with X Political Party!');
+            this.reset();
+        });
+        
+        // Read More/Less functionality
+        document.querySelectorAll('.read-more-toggle').forEach(toggle => {
+            toggle.addEventListener('click', function() {
+                const content = this.previousElementSibling;
+                const isExpanded = content.style.display === 'block';
+                
+                if (isExpanded) {
+                    content.style.display = 'none';
+                    this.innerHTML = this.innerHTML.replace('Less', 'More').replace('↑', '↓');
+                } else {
+                    content.style.display = 'block';
+                    this.innerHTML = this.innerHTML.replace('More', 'Less').replace('↓', '↑');
+                }
+            });
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a.nav-link').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
